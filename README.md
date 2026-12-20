@@ -1,6 +1,6 @@
 # Serqo Ruby SDK
 
-Official Ruby client for the [Serqo Search API](https://serqo.io). Retrieve clean, structured Google & Bing SERP results in JSON with zero proxy setup. Get started with 500 free requests on [serqo.io](https://serqo.io).
+Official Ruby client for the [Serqo Search API](https://serqo.io). Retrieve clean, structured Google & Bing SERP results in JSON with zero proxy setup. New accounts get 500 one-time credits on [serqo.io](https://serqo.io).
 
 Requires Ruby 3.1 or later and uses the standard library without external dependencies.
 
@@ -50,8 +50,8 @@ Keep the API key in server-side configuration. Methods return the full response 
 - `autocomplete(query, idempotency_key: nil)` sends `POST /v1/autocomplete` for real-time query suggestions or expansion.
 - `engines`, `me`, and `health` call the corresponding endpoints.
 - API failures raise `Serqo::Error` with `status`, `code`, `request_id`, `retryable`, `retry_after_ms`, and `details`.
-- The client never retries searches automatically. Reuse an idempotency key only with identical parameters.
-- See the [Serqo API Documentation](https://serqo.io/docs) and [shared API reference](API.md) for all search parameters, response fields, and pagination behavior.
+- The client never retries searches automatically. Reuse an idempotency key only with identical parameters within 24 hours.
+- Only `desktop` is supported for `device`, and only `web`, `images`, `videos`, and `news` search types are currently available. Pass both `gl` and `hl` for fixed-market results. See the [Serqo API Documentation](https://serqo.io/docs) and [shared API reference](API.md) for `fields`, `mode`, `location`, `uule`, `cursor`, caching, billing, and pagination behavior.
 
 ---
 
@@ -60,5 +60,7 @@ Keep the API key in server-side configuration. Methods return the full response 
 - **Official Website**: [https://serqo.io](https://serqo.io)
 - **Web Documentation**: [https://serqo.io/docs](https://serqo.io/docs)
 - **API Reference**: [API.md](API.md)
-- **Get API Key (500 Free Credits)**: [https://serqo.io](https://serqo.io)
+- **Pricing**: [https://serqo.io/pricing](https://serqo.io/pricing)
+- **Live API Benchmarks**: [https://serqo.io/benchmarks](https://serqo.io/benchmarks)
+- **Get API Key (500 one-time credits)**: [https://serqo.io/signin?mode=signup&next=%2Fconsole%2Fkeys](https://serqo.io/signin?mode=signup&next=%2Fconsole%2Fkeys)
 - **License**: MIT
