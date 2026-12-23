@@ -54,7 +54,11 @@ module Serqo
       request("GET", "/v1/engines")
     end
 
-    # Return account and key identifiers associated with this API key.
+    # Return the account snapshot associated with this API key from `GET /v1/me`:
+    # plan, credit balances (available, reserved, subscription, purchased, bonus)
+    # and API limits. The request is free and does not consume credits. Credit
+    # usage headers on search responses are sent by the API but not exposed by
+    # this method; read them from the raw HTTP response if needed.
     def me
       request("GET", "/v1/me")
     end
