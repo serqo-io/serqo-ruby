@@ -20,8 +20,9 @@ def rewrite_url(raw, source, medium, campaign)
   uri = URI.parse(raw)
   return raw unless uri.is_a?(URI::HTTPS) && uri.host == 'serqo.io'
 
+  # README-position content/term are dropped so package attribution stays consistent.
   params = URI.decode_www_form(uri.query.to_s).reject do |key, _value|
-    %w[utm_source utm_medium utm_campaign].include?(key)
+    %w[utm_source utm_medium utm_campaign utm_content utm_term].include?(key)
   end
   params += [['utm_source', source], ['utm_medium', medium], ['utm_campaign', campaign]]
   uri.query = URI.encode_www_form(params)
