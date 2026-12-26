@@ -23,6 +23,10 @@ jobs:
             tag = ENV["GITHUB_REF_NAME"].delete_prefix("v")
             exit("Tag #{ENV["GITHUB_REF_NAME"]} does not match gem version #{version}") unless tag == version
           '
+      # RubyGems renders README.md on the gem page and gemspec metadata is built from this
+      # checkout, so rewrite serqo.io links from GitHub to RubyGems attribution before gem build.
+      - name: Use RubyGems attribution in the packaged README
+        run: ruby scripts/rewrite_readme_utm.rb rubygems package sdk-ruby
       - name: Build gem
         run: |
           gem build serqo.gemspec
